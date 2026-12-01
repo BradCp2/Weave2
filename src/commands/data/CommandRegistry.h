@@ -8,24 +8,11 @@
 
 #include <functional>
 #include <memory>
+
 #include "commands/ICommand.h"
 
 namespace weave::commands::data
 {
-    /**
-     * @brief Factory function used to create command instances.
-     *
-     * Accepts a parsed command and application context, returning
-     * a newly constructed command implementation.
-     *
-     * @see weave::commands::ICommand
-     * @see weave::commands::data::CommandContext
-     */
-    using CommandFactory = std::function<std::unique_ptr<ICommand>(
-        const cli::data::parsedCommand& parsedCommand,
-        CommandContext& context
-    )>;
-
     /**
     * @class CommandRegistry
     * @brief Maps command names to their corresponding factories.
@@ -43,6 +30,25 @@ namespace weave::commands::data
     {
     public:
         /**
+         * @brief Factory function used to create command instances.
+         *
+         * Accepts a parsed command and application context, returning
+         * a newly constructed command implementation.
+         *
+         * @see weave::commands::ICommand
+         * @see weave::commands::data::CommandContext
+         */
+        using CommandFactory = std::function<std::unique_ptr<ICommand>(
+            const cli::data::parsedCommand& parsedCommand,
+            CommandContext& context
+        )>;
+
+        struct CommandEntry {
+            CommandFactory factory;
+            CommandHelp help;
+        };
+
+        /**
          * @brief Registers a command factory.
          *
          * Associates a command name with a factory function that can be
@@ -51,7 +57,7 @@ namespace weave::commands::data
          * @param name Unique name used to identify each command.
          * @param factory Factory function used to create the command.
          */
-        void registerCommand(const std::string& name, CommandFactory factory);
+        void registerCommand(const std::string& name, CommandFactory factory, CommandHelp help);
 
         /**
          * @brief Creates a factory instance by associated name.
@@ -72,8 +78,10 @@ namespace weave::commands::data
             CommandContext& context
         ) const;
 
+        const CommandHelp* getCommandHelp(std::string const &name) const;
+
     private:
-        std::unordered_map<std::string, CommandFactory> commandSet;
+        std::unordered_map<std::string, CommandEntry> commandSet;
     };
 } // commands
 

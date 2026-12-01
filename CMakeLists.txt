@@ -15,6 +15,7 @@ add_executable(Weave2
 
         src/commands/data/CommandRegistry.cpp
         src/commands/TestCommand.cpp
+        src/commands/HelpCommand.cpp
 
         src/core/Repository.cpp
         src/events/EventQueue.cpp

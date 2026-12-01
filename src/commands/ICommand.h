@@ -9,7 +9,7 @@
 #include "cli/data/ParsedCommand.h"
 #include "commands/data/CommandContext.h"
 
-namespace weave::commands::data
+namespace weave::commands
 {
     /**
      * @interface ICommand
@@ -39,7 +39,7 @@ namespace weave::commands::data
         ICommand
         (
             const cli::data::parsedCommand& parsedCommand,
-            CommandContext& context
+            data::CommandContext& context
         )
             : context_(context),
             parsedCommand_(parsedCommand)
@@ -83,7 +83,7 @@ namespace weave::commands::data
         }
 
     protected:
-        CommandContext& context_;
+        data::CommandContext& context_;
         cli::data::parsedCommand parsedCommand_;
 
         /**

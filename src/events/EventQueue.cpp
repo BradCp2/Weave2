@@ -13,7 +13,7 @@ namespace weave::events
     void EventQueue::pushEvent(
         EventType type,
         EventSource source,
-        const std::string &message,
+        const EventPayload &payload,
         std::size_t id)
     {
         {
@@ -21,7 +21,7 @@ namespace weave::events
 
             if (stopping_) return;
 
-            events_.emplace(type, source, message, id);
+            events_.emplace(type, source, payload, id);
         }
         condition_.notify_one();
     }

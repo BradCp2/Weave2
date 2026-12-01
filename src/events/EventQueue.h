@@ -10,6 +10,10 @@
 #include <mutex>
 #include <condition_variable>
 #include <queue>
+#include <variant>
+
+#include "commands/data/CommandHelp.h"
+#include "commands/data/GeneralHelp.h"
 
 namespace weave::events
 {
@@ -23,7 +27,8 @@ namespace weave::events
         Warning,
         Information,
         Success,
-        Debug
+        Debug,
+        Verbose
     };
 
     /**
@@ -35,8 +40,15 @@ namespace weave::events
         Parser,
         Dispatcher,
         Command,
-        Worker
+        Worker,
+        Hidden
     };
+
+    using EventPayload = std::variant<
+        std::string,
+        commands::data::CommandHelp,
+        commands::data::GeneralHelp
+    >;
 
     /**
     * @struct Event
@@ -49,7 +61,7 @@ namespace weave::events
     {
         EventType type;       /**< @brief Event category. */
         EventSource source;   /**< @brief Component that generated the event. */
-        std::string message;  /**< @brief Message describing the event. */
+        EventPayload payload;  /**< @brief Payload describing the event. */
         std::size_t id;       /**< @brief Identifier associated with the event. */
     };
 
@@ -82,10 +94,10 @@ namespace weave::events
          *
          * @param type Category of the event.
          * @param source Component generating the event.
-         * @param message Message associated with the event.
+         * @param payload Message associated with the event.
          * @param id Optional identifier for associating related events.
          */
-        void pushEvent(EventType type, EventSource source, const std::string& message, std::size_t id = 0);
+        void pushEvent(EventType type, EventSource source, const EventPayload& payload, std::size_t id = 0);
 
         /**
         * @brief Waits for and retrieves the next available event.

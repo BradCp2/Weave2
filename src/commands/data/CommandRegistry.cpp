@@ -8,30 +8,28 @@ namespace weave::commands::data
 {
     void CommandRegistry::registerCommand(
         const std::string &name,
-        CommandFactory factory)
+        CommandFactory factory,
+        CommandHelp help
+        )
     {
-        if (!factory)
-        {
-            // TODO DEBUG ERROR null factory
-            return;
-        }
-
-        if (name.empty())
-        {
-            // TODO DEBUG ERROR empty command name
-            return;
-        }
-
-        const auto [it, inserted] = commandSet.emplace(
+        commandSet.insert_or_assign(
             name,
-            std::move(factory)
+            CommandEntry{
+                .factory = std::move(factory),
+                .help = std::move(help),
+            }
         );
+    }
 
-        if (!inserted)
-        {
-            //TODO DEBUG ERROR Duplicate command
-            return;
+    const CommandHelp* CommandRegistry::getCommandHelp(std::string const &name) const
+    {
+        const auto it = commandSet.find(name);
+
+        if (it == commandSet.end()) {
+            return nullptr;
         }
+
+        return &it->second.help;
     }
 
     std::unique_ptr<ICommand> CommandRegistry::createCommand(
@@ -45,6 +43,6 @@ namespace weave::commands::data
             return nullptr;
         }
         
-        return it->second(parsedCommand, context);
+        return it->second.factory(parsedCommand, context);
     }
 } // commands

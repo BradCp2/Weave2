@@ -20,13 +20,8 @@ namespace weave::cli {
 
         if (tokens.size() == 1)
         {
-            _eventQueue.pushEvent
-            (
-                events::EventType::Error,
-                events::EventSource::Parser,
-                "Missing command.\n"
-            );
-            _parsedCommand.command = "N/A";
+            _parsedCommand.command = "help";
+            _parsedCommand.validFlag = true;
             return;
         }
 

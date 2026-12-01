@@ -20,7 +20,7 @@ namespace weave::commands
      * A concrete implementation of ICommand used for testing
      * command registration, creation and execution.
      */
-    class TestCommand : public data::ICommand
+    class TestCommand : public ICommand
     {
     public:
         /**
@@ -37,7 +37,9 @@ namespace weave::commands
          *
          * @see ICommand::name()
          */
-        std::string name() const override;
+        std::string name() const override { return "test"; }
+
+        static data::CommandHelp help();
 
     protected:
         /**

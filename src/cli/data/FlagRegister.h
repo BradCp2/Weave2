@@ -44,6 +44,10 @@ namespace weave::cli::data
             {"-v", FlagArgumentType::Verbose},
             {"--verbose", FlagArgumentType::Verbose},
             {"--debug", FlagArgumentType::Debug},
+
+            {"-h", FlagArgumentType::None},
+            {"--help", FlagArgumentType::None},
+
             {"--test", FlagArgumentType::Required}
         };
 

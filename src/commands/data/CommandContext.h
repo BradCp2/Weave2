@@ -6,7 +6,6 @@
 #ifndef WEAVE2_COMMANDCONTEXT_H
 #define WEAVE2_COMMANDCONTEXT_H
 
-#include "cli/CLIRenderer.h"
 #include "core/Repository.h"
 #include "workers/WorkerManager.h"
 

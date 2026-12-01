@@ -5,48 +5,64 @@
 #include "WeaveApp.h"
 
 #include "commands/TestCommand.h"
+#include "commands/HelpCommand.h"
 
-#include <iostream>
-#include <ostream>
 #include <memory>
 
 #include "cli/CommandDispatcher.h"
 
 weave::WeaveApp::WeaveApp() :
     workerManager_(eventQueue_),
-    renderer_(eventQueue_),
     parser_(eventQueue_),
+    renderer_(eventQueue_),
     context_{
         .repository = repository_,
         .workerManager = workerManager_,
         .eventQueue = eventQueue_,
     },
-    dispatcher_(commandRegistry_, context_) {}
+    dispatcher_(commandRegistry_, context_)
+    {}
 
 weave::WeaveApp::~WeaveApp() = default;
 
-void weave::WeaveApp::registerCommands()
-{
+void weave::WeaveApp::registerCommands(
+    const cli::data::parsedCommand& parsedCommand,
+    commands::data::CommandContext& commandContext
+    ){
     commandRegistry_.registerCommand(
         "test",
-        [](
-            const cli::data::parsedCommand& parsedCommand,
-            commands::data::CommandContext& commandContext)
+        [](const auto& parsedCommand, auto& commandContext)
         {
-            return std::make_unique<commands::TestCommand>(
+            return std::make_unique<commands::TestCommand>
+            (
                 parsedCommand,
                 commandContext
             );
-        }
+        },
+        commands::TestCommand::help()
     );
 
+    // Help command has unique access to `commandRegistry_` to access help information.
+    commandRegistry_.registerCommand(
+        "help",
+        [this](const auto& parsedCommand, auto& commandContext)
+        {
+            return std::make_unique<commands::HelpCommand>
+            (
+                parsedCommand,
+                commandContext,
+                commandRegistry_
+            );
+        },
+        commands::HelpCommand::help()
+    );
 }
 
 int weave::WeaveApp::run(const std::vector<std::string>& tokens)
 {
     parser_.parse(tokens);
 
-    registerCommands();
+    registerCommands(parser_.getParsedCommand(), context_);
 
     renderer_.setVerbose(parser_.hasVerbose());
     renderer_.setDebug(parser_.hasDebug());

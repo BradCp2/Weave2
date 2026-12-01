@@ -78,7 +78,7 @@ namespace weave
          * @see weave::commands:ICommand
          * @see weave::cli::CommandDispatcher
          */
-        void registerCommands();
+        void registerCommands(const cli::data::parsedCommand &parsedCommand, commands::data::CommandContext &commandContext);
 
         weave::core::Repository repository_;
         weave::workers::WorkerManager workerManager_;

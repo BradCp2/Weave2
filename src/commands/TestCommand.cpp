@@ -4,13 +4,31 @@
 
 #include "TestCommand.h"
 
-#include <iostream>
-
-std::string weave::commands::TestCommand::name() const {
-    return "test";
+weave::commands::data::CommandHelp weave::commands::TestCommand::help()
+{
+    return {
+        .name = "test",
+        .description = "test command for debug purposes.",
+        .usage = "Weave2 test",
+        .arguments = {},
+        .flags = {},
+        .exampleUsage = {
+            "weave2 test"
+        }
+    };
 }
 
-bool weave::commands::TestCommand::validate() const {
+bool weave::commands::TestCommand::validate() const
+{
+    if (parsedCommand_.flags.contains("-h") || parsedCommand_.flags.contains("--help"))
+    {
+        context_.eventQueue.pushEvent(
+            events::EventType::Information,
+            events::EventSource::Hidden,
+            help()
+        );
+        return false;
+    }
     return true;
 }
 

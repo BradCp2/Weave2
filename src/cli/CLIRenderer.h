@@ -96,6 +96,10 @@ namespace weave::cli
          */
         void renderEvent(const events::Event& event);
 
+        void renderHelp(const commands::data::CommandHelp &commandHelp);
+
+        void renderGeneralHelp(const commands::data::GeneralHelp &generalHelp);
+
         /**
          * @brief Determines whether an event should be displayed.
          *
@@ -112,17 +116,7 @@ namespace weave::cli
          * @param type Event type to convert.
          * @return String view containing the formatted event label.
          */
-        static constexpr std::string_view toString(events::EventType type)
-        {
-            switch (type) {
-                case events::EventType::Error: return "\033[31m[Error]\033[0m";
-                case events::EventType::Warning: return "\033[33m[Warning]\033[0m";
-                case events::EventType::Debug: return "\033[34m[Debug]\033[0m";
-                case events::EventType::Success: return "\033[32m[Success]\033[0m";
-                case events::EventType::Information: return "[*]";
-            }
-            return "\033[31m [Unknown]\033[0m";
-        }
+        static constexpr std::string_view toString(events::EventType type);
 
         /**
          * @brief Converts an event source into its display name.
@@ -130,16 +124,7 @@ namespace weave::cli
          * @param source Event source to convert.
          * @return String view containing the source name.
          */
-        static constexpr std::string_view toString(events::EventSource source)
-        {
-            switch (source) {
-                case events::EventSource::Parser: return "Parser";
-                case events::EventSource::Dispatcher: return "Dispatcher";
-                case events::EventSource::Command: return "Command";
-                case events::EventSource::Worker: return "Worker";
-            }
-            return "Unknown";
-        }
+        static constexpr std::string_view toString(events::EventSource source);
     };
 }
 
